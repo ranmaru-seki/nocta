@@ -62,7 +62,7 @@ const dots = [1, 2, 3, 4, 5];
   .nc-pouch-seal::after { content: ""; position: absolute; left: 10px; right: 10px; top: 22px; border-top: 1px dashed rgba(255,255,255,0.22); }
   .is-amber .nc-pouch-seal::after { border-top-color: rgba(0,0,0,0.25); }
   /* 切り込み（ノッチ） */
-  .nc-pouch::before, .nc-pouch::after { content: ""; position: absolute; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: #0F0F10; }
+  .nc-pouch::before, .nc-pouch::after { content: ""; position: absolute; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--notch, #121628); }
   .nc-pouch::before { left: -3px; }
   .nc-pouch::after { right: -3px; }
 
