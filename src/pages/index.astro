@@ -177,7 +177,7 @@ const faqs = [
         <article class="why__skip reveal">
           <figure class="why__skip-photo"><img src="/images/phone.webp" alt="スマホでお届けの予定を確認する手元" width="900" height="600" loading="lazy" decoding="async"></figure>
           <div class="why__skip-text">
-            <h3 class="why__skip-title">Skip, pause, anytime.</h3>
+            <h3 class="why__skip-title">お休みも、やめるのも、<br>いつでも自由に。</h3>
             <p>スキップ・休止・解約は、マイページからいつでも。回数のしばりもありません。</p>
             <ul class="why__skip-list">
               <li class="reveal" style="--d: 1">
@@ -548,7 +548,7 @@ const faqs = [
   /* 焙煎色から写真へ、なめらかにつなぐ */
   .why__skip::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--baisen) 0%, var(--baisen) 38%, rgba(90, 62, 46, .82) 52%, rgba(90, 62, 46, .15) 78%, rgba(90, 62, 46, 0) 100%); }
   .why__skip-text { padding: clamp(40px, 5vw, 72px); max-width: 640px; }
-  .why__skip-title { margin: 0 0 14px; font-family: var(--latin); font-weight: 400; font-size: clamp(40px, 4.4vw, 60px); line-height: 1.05; letter-spacing: 0; }
+  .why__skip-title { margin: 0 0 18px; font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.55; letter-spacing: .08em; }
   .why__skip p { color: var(--kinari); }
   .why__skip-list { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .why__skip-list li { display: flex; flex-direction: column; gap: 4px; padding: 20px 18px; border: 1px solid rgba(233, 226, 212, .22); background: rgba(18, 22, 40, .28); }
@@ -718,6 +718,7 @@ const faqs = [
     .why .why__skip-photo { position: relative; inset: auto; height: 220px; }
     .why__skip::after { background: linear-gradient(180deg, rgba(90, 62, 46, 0) 0%, rgba(90, 62, 46, 0) 140px, var(--baisen) 220px); }
     .why__skip-text { padding: 8px 22px 32px; margin-top: -28px; }
+    .why__skip-title { font-size: 22px; letter-spacing: .06em; }
     .why__skip-list { grid-template-columns: 1fr; }
     .why__skip-list li { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 12px; padding: 14px 16px; }
     .why__skip-list svg { margin: 0; }
