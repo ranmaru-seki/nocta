@@ -150,7 +150,7 @@ const faqs = [
             <p>カフェインを抜いても、香りとコクはそのまま。寝る前の一杯も、気兼ねなく楽しめます。</p>
             <dl class="why__main-data">
               <dt>カフェイン除去率</dt>
-              <dd><span class="num">97</span>%以上</dd>
+              <dd aria-label="97%以上"><span class="num why__main-count" data-count="97" aria-hidden="true">97</span><span aria-hidden="true">%以上</span></dd>
             </dl>
             <p class="why__main-note">デカフェだけのプランや、通常の豆との組み合わせも選べます。</p>
           </div>
@@ -350,6 +350,32 @@ const faqs = [
     } else {
       targets.forEach((t) => t.classList.add('is-shown'));
     }
+
+    // 「カフェイン除去率 97%以上」を、パネルが画面に入ったら 0 から数え上げる
+    const counter = document.querySelector('[data-count]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (counter && 'IntersectionObserver' in window && !reduce) {
+      const target = Number(counter.dataset.count);
+      counter.textContent = '0';
+      const run = () => {
+        const duration = 1800;
+        const start = performance.now();
+        const tick = (now) => {
+          const t = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 3); // 最後にゆっくり止まる
+          counter.textContent = String(Math.round(target * eased));
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      const co = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          co.disconnect();
+          setTimeout(run, 600); // パネルが浮かび上がるのを待ってから数え始める
+        }
+      }, { threshold: 0.6 });
+      co.observe(counter);
+    }
   </script>
 </body>
 </html>
@@ -487,6 +513,7 @@ const faqs = [
   .why__main-data dt { font-size: 13px; color: var(--usuzumi); }
   .why__main-data dd { margin: 0; font-size: 15px; color: var(--akari); white-space: nowrap; }
   .why__main-data .num { font-size: 52px; line-height: 1; margin-right: 4px; }
+  .why__main-count { display: inline-block; min-width: 1.1em; text-align: right; font-variant-numeric: tabular-nums; }
   .why__main-note { margin-top: 18px; font-size: 13px; color: var(--usuzumi); }
   .why__trio { margin-top: clamp(128px, 13vw, 184px); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(24px, 3vw, 48px); align-items: start; }
   .why__item figure { margin-bottom: 22px; }
