@@ -554,7 +554,8 @@ const faqs = [
   .why__skip::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--baisen) 0%, var(--baisen) 44%, rgba(90, 62, 46, .85) 56%, rgba(90, 62, 46, .2) 80%, rgba(90, 62, 46, 0) 100%); }
   /* 背景は画面いっぱい、文章は他のセクションと同じ左端にそろえる */
   .why__skip-text { box-sizing: content-box; max-width: 620px; padding: clamp(64px, 7vw, 96px) clamp(20px, 4vw, 56px); padding-left: max(clamp(20px, 4vw, 56px), calc((100vw - 1240px) / 2 + clamp(20px, 4vw, 56px))); }
-  .why__skip-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+  /* 上の3つのボックスと同じ横幅で、2つを均等に並べる */
+  .why__skip-actions { margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .why__skip-actions .btn--ghost { background: rgba(18, 22, 40, .25); }
   .why__skip-title { margin: 0 0 18px; font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.55; letter-spacing: .08em; }
   .why__skip p { color: var(--kinari); }
@@ -729,8 +730,7 @@ const faqs = [
     .why .why__skip-photo { position: relative; inset: auto; height: 220px; }
     .why__skip::after { background: linear-gradient(180deg, rgba(90, 62, 46, 0) 0%, rgba(90, 62, 46, 0) 140px, var(--baisen) 220px); }
     .why__skip-text { padding: 8px 20px 48px; margin-top: -28px; }
-    .why__skip-actions { flex-direction: column; }
-    .why__skip-actions .btn { width: 100%; }
+    .why__skip-actions { grid-template-columns: 1fr; }
     .why__skip-title { font-size: 22px; letter-spacing: .06em; }
     .why__skip-list { grid-template-columns: 1fr; }
     .why__skip-list li { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 12px; padding: 14px 16px; }
