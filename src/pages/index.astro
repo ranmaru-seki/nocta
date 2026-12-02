@@ -142,7 +142,7 @@ const faqs = [
           <p class="section-head__sub">NOCTAの5つの理由</p>
         </header>
 
-        <article class="why__main">
+        <article class="why__main reveal">
           <figure class="why__main-photo"><img src="/images/table-night.webp" alt="夜のテーブルに置かれたコーヒーカップと本" width="1100" height="733" loading="lazy" decoding="async"></figure>
           <div class="why__main-text">
             <h3 class="h3 h3--large">選べるデカフェ</h3>
@@ -151,24 +151,24 @@ const faqs = [
         </article>
 
         <div class="why__trio">
-          <article class="why__item why__item--tall">
+          <article class="why__item reveal" style="--d: 0">
             <figure><img src="/images/roasting.webp" alt="焙煎機から流れ出る焙煎したての豆" width="900" height="600" loading="lazy" decoding="async"></figure>
             <h3 class="h3">焙煎したてを発送</h3>
             <p>注文を受けてから小ロットで焙煎。いちばん香る状態で届けます。</p>
           </article>
-          <article class="why__item why__item--square">
+          <article class="why__item reveal" style="--d: 1">
             <figure><img src="/images/farm.webp" alt="赤く実ったコーヒーチェリー" width="900" height="600" loading="lazy" decoding="async"></figure>
             <h3 class="h3">毎月、産地が変わる</h3>
             <p>ロースターが選ぶ季節の豆と、定番のナイトブレンド。飽きずに続けられます。</p>
           </article>
-          <article class="why__item why__item--wide">
+          <article class="why__item reveal" style="--d: 2">
             <figure><img src="/images/post.webp" alt="ポストに届いた薄型のコーヒー便" width="900" height="675" loading="lazy" decoding="async"></figure>
             <h3 class="h3">ポストに届く</h3>
             <p>薄型パッケージで、受け取りの手間なし。不在でも大丈夫です。</p>
           </article>
         </div>
 
-        <article class="why__skip">
+        <article class="why__skip reveal">
           <div class="why__skip-text">
             <h3 class="why__skip-title">Skip, pause, anytime.</h3>
             <p>スキップ・休止・解約は、マイページからいつでも。回数のしばりもありません。</p>
@@ -197,9 +197,9 @@ const faqs = [
         <div class="how__body">
           <h2 id="how-title" class="h2">はじめ方は、3ステップ。</h2>
           <ol class="steps">
-            <li><span class="steps__num">1</span><div><h3 class="h3">好みを3問で診断</h3><p>酸味・苦味・飲む時間帯から、あなたに合う豆を選びます。</p></div></li>
-            <li><span class="steps__num">2</span><div><h3 class="h3">プランと周期を選ぶ</h3><p>量とお届け間隔は、あとからいつでも変えられます。</p></div></li>
-            <li><span class="steps__num">3</span><div><h3 class="h3">ポストで受け取る</h3><p>焙煎メモと、おすすめの淹れ方カードを同封します。</p></div></li>
+            <li class="reveal" style="--d: 0"><span class="steps__num">1</span><div><h3 class="h3">好みを3問で診断</h3><p>酸味・苦味・飲む時間帯から、あなたに合う豆を選びます。</p></div></li>
+            <li class="reveal" style="--d: 1"><span class="steps__num">2</span><div><h3 class="h3">プランと周期を選ぶ</h3><p>量とお届け間隔は、あとからいつでも変えられます。</p></div></li>
+            <li class="reveal" style="--d: 2"><span class="steps__num">3</span><div><h3 class="h3">ポストで受け取る</h3><p>焙煎メモと、おすすめの淹れ方カードを同封します。</p></div></li>
           </ol>
           <div class="how__cta">
             <p><strong>診断は30秒。今夜の一杯から。</strong><span>初回はどのプランも ¥980、送料無料</span></p>
@@ -217,8 +217,8 @@ const faqs = [
           <p class="section-head__sub">2026年12月のお届け</p>
         </header>
         <ul class="beans__list">
-          {beans.map((b) => (
-            <li class="bean">
+          {beans.map((b, i) => (
+            <li class="bean reveal" style={`--d: ${i}`}>
               <div class="bean__plate"><img src={b.img} alt={b.alt} width={b.w} height={b.h} loading="lazy" decoding="async"></div>
               <p class="bean__tag">{b.tag}</p>
               <h3 class="bean__name">{b.name}</h3>
@@ -242,11 +242,11 @@ const faqs = [
         <figure class="voices__photo"><img src="/images/reading.webp" alt="ブランケットにくるまり本を読みながらコーヒーを飲む人" width="1100" height="733" loading="lazy" decoding="async"></figure>
         <div class="voices__body">
           <h2 id="voices-title" class="h2">夜の一杯が、たのしみに。</h2>
-          <figure class="quote">
+          <figure class="quote reveal" style="--d: 0">
             <blockquote>夜にコーヒーを我慢していたけど、デカフェとは思えない香り。仕事終わりの一杯が楽しみになりました。</blockquote>
             <figcaption>30代・エンジニア（デモ用サンプル）</figcaption>
           </figure>
-          <figure class="quote">
+          <figure class="quote reveal" style="--d: 1">
             <blockquote>毎月ちがう産地が届くので、自分の好みが分かってきた。焙煎メモを読むのも楽しい。</blockquote>
             <figcaption>40代・編集者（デモ用サンプル）</figcaption>
           </figure>
@@ -264,8 +264,8 @@ const faqs = [
           <p class="section-head__sub">どのプランも、初回は <span class="num num--akari">¥980</span>（送料無料）</p>
         </header>
         <div class="plans">
-          {plans.map((p) => (
-            <article class={`plan-col${p.featured ? ' is-featured' : ''}`}>
+          {plans.map((p, i) => (
+            <article class={`plan-col reveal${p.featured ? ' is-featured' : ''}`} style={`--d: ${i}`}>
               {p.featured && <p class="plan-col__badge">いちばん人気</p>}
               <h3 class="plan-col__name">{p.name}</h3>
               <p class="plan-col__amount">{p.amount}</p>
@@ -332,14 +332,14 @@ const faqs = [
   </footer>
 
   <script>
-    // 商品紹介のパッケージを、画面に入ったタイミングで順番に立ち上げる
-    const targets = document.querySelectorAll('[data-reveal]');
+    // 商品紹介のパッケージやカードを、画面に入ったタイミングで浮かび上がらせる
+    const targets = document.querySelectorAll('[data-reveal], .reveal');
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) { e.target.classList.add('is-shown'); io.unobserve(e.target); }
         });
-      }, { threshold: 0.35 });
+      }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
       targets.forEach((t) => io.observe(t));
     } else {
       targets.forEach((t) => t.classList.add('is-shown'));
@@ -477,11 +477,13 @@ const faqs = [
   .why__trio { margin-top: clamp(72px, 9vw, 120px); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(24px, 3vw, 48px); align-items: start; }
   .why__item figure { margin-bottom: 22px; }
   .why__item p, .why__skip p { color: var(--usuzumi); font-size: 14px; }
-  .why__item--tall figure { aspect-ratio: 3 / 4; }
-  .why__item--square { margin-top: clamp(40px, 6vw, 96px); }
-  .why__item--square figure { aspect-ratio: 1 / 1; }
-  .why__item--wide { margin-top: clamp(16px, 2vw, 32px); }
-  .why__item--wide figure { aspect-ratio: 4 / 3; }
+  .why__item figure { aspect-ratio: 4 / 3; }
+
+  /* 画面に入ったら下から浮かび上がる（PCは左から順に時間差） */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--d, 0) * 160ms); }
+    .reveal.is-shown { opacity: 1; transform: none; }
+  }
   .why__skip { margin-top: clamp(72px, 9vw, 120px); display: grid; grid-template-columns: 1fr 1fr; background: var(--baisen); }
   .why__skip-text { padding: clamp(32px, 4vw, 56px); align-self: center; }
   .why__skip-title { margin: 0 0 14px; font-family: var(--latin); font-weight: 400; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.1; letter-spacing: 0; }
@@ -610,8 +612,6 @@ const faqs = [
     .product__inner { grid-template-columns: minmax(0, 1fr); }
     .product__shelf { overflow: hidden; padding-top: 40px; }
     .why__main { grid-template-columns: 1fr; }
-    .why__trio { grid-template-columns: 1fr 1fr; }
-    .why__item--wide { grid-column: 1 / -1; margin-top: 0; }
     .how__grid, .voices__grid { grid-template-columns: 1fr; }
     .how__photo { min-height: 380px; }
     .voices__photo { aspect-ratio: 16 / 10; }
@@ -629,8 +629,7 @@ const faqs = [
     .facts > div { padding: 0 14px; }
     .facts .num { font-size: 26px; }
     .why__trio { grid-template-columns: 1fr; }
-    .why__item--square, .why__item--wide { margin-top: 0; }
-    .why__item--tall figure { aspect-ratio: 4 / 3; }
+    .reveal { transition-delay: 0s !important; }
     .why__skip { grid-template-columns: 1fr; }
     .why__skip-photo { order: -1; min-height: 200px; }
     .ritual { min-height: 520px; }
