@@ -181,16 +181,16 @@ const faqs = [
             <p>スキップ・休止・解約は、マイページからいつでも。回数のしばりもありません。</p>
             <ul class="why__skip-list">
               <li class="reveal" style="--d: 1">
-                <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="6" width="20" height="18" rx="1.5"></rect><path d="M4 11h20M9 3.5v5M19 3.5v5M10.5 17.5h7m-2.5-2.5 2.5 2.5-2.5 2.5"></path></svg>
-                <strong>スキップ</strong><span>次回分だけお休み</span>
+                <span class="why__skip-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="6" width="20" height="18" rx="1.5"></rect><path d="M4 11h20M9 3.5v5M19 3.5v5M10.5 17.5h7m-2.5-2.5 2.5 2.5-2.5 2.5"></path></svg></span>
+                <span class="why__skip-label"><strong>スキップ</strong><span>次回分だけお休み</span></span>
               </li>
               <li class="reveal" style="--d: 2">
-                <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="14" cy="14" r="10"></circle><path d="M11.5 10v8M16.5 10v8"></path></svg>
-                <strong>休止</strong><span>好きな期間お休み</span>
+                <span class="why__skip-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="14" cy="14" r="10"></circle><path d="M11.5 10v8M16.5 10v8"></path></svg></span>
+                <span class="why__skip-label"><strong>休止</strong><span>好きな期間お休み</span></span>
               </li>
               <li class="reveal" style="--d: 3">
-                <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M7 4h10l4 4v16H7z"></path><path d="M11 15l2.5 2.5L18 13"></path></svg>
-                <strong>解約</strong><span>回数のしばりなし</span>
+                <span class="why__skip-icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M7 4h10l4 4v16H7z"></path><path d="M11 15l2.5 2.5L18 13"></path></svg></span>
+                <span class="why__skip-label"><strong>解約</strong><span>回数のしばりなし</span></span>
               </li>
             </ul>
             <div class="why__skip-actions">
@@ -555,15 +555,19 @@ const faqs = [
   /* 背景は画面いっぱい、文章は他のセクションと同じ左端にそろえる */
   .why__skip-text { box-sizing: content-box; max-width: 620px; padding: clamp(64px, 7vw, 96px) clamp(20px, 4vw, 56px); padding-left: max(clamp(20px, 4vw, 56px), calc((100vw - 1240px) / 2 + clamp(20px, 4vw, 56px))); }
   /* 上の3つのボックスと同じ横幅で、2つを均等に並べる */
-  .why__skip-actions { margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .why__skip-actions { margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .why__skip-actions .btn--ghost { background: rgba(18, 22, 40, .25); }
   .why__skip-title { margin: 0 0 18px; font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.55; letter-spacing: .08em; }
   .why__skip p { color: var(--kinari); }
-  .why__skip-list { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .why__skip-list li { display: flex; flex-direction: column; gap: 4px; padding: 20px 18px; border: 1px solid rgba(233, 226, 212, .22); background: rgba(18, 22, 40, .28); }
-  .why__skip-list svg { color: var(--akari); margin-bottom: 8px; }
-  .why__skip-list strong { font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .08em; }
-  .why__skip-list span { font-size: 12px; color: rgba(233, 226, 212, .78); }
+  /* 箱にせず、丸いアイコンと細い縦線で区切る（下のボタンと見分けがつくように） */
+  .why__skip-list { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .why__skip-list li { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 4px 12px; text-align: center; border-left: 1px solid rgba(233, 226, 212, .22); }
+  .why__skip-list li:first-child { border-left: 0; }
+  .why__skip-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(217, 163, 91, .7); color: var(--akari); }
+  .why__skip-icon svg { width: 24px; height: 24px; }
+  .why__skip-label { display: flex; flex-direction: column; gap: 2px; }
+  .why__skip-label strong { font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .08em; }
+  .why__skip-label span { font-size: 12px; color: rgba(233, 226, 212, .78); }
 
   /* ===== ちいさな儀式 ===== */
   .ritual { position: relative; min-height: 600px; display: flex; align-items: center; isolation: isolate; overflow: hidden; }
@@ -732,10 +736,10 @@ const faqs = [
     .why__skip-text { padding: 8px 20px 48px; margin-top: -28px; }
     .why__skip-actions { grid-template-columns: 1fr; }
     .why__skip-title { font-size: 22px; letter-spacing: .06em; }
-    .why__skip-list { grid-template-columns: 1fr; }
-    .why__skip-list li { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 12px; padding: 14px 16px; }
-    .why__skip-list svg { margin: 0; }
-    .why__skip-list span { flex-basis: 100%; padding-left: 40px; margin-top: -4px; }
+    .why__skip-list { grid-template-columns: 1fr; margin-top: 28px; border-top: 1px solid rgba(233, 226, 212, .22); }
+    .why__skip-list li { flex-direction: row; gap: 16px; padding: 14px 4px; text-align: left; border-left: 0; border-bottom: 1px solid rgba(233, 226, 212, .22); }
+    .why__skip-icon { width: 44px; height: 44px; flex-shrink: 0; }
+    .why__skip-icon svg { width: 20px; height: 20px; }
     .ritual { min-height: 520px; }
     .ritual__inner { padding: 96px 20px; justify-content: flex-start; }
     .ritual__text { max-height: 18em; }
