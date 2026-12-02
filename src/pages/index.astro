@@ -193,6 +193,10 @@ const faqs = [
                 <strong>解約</strong><span>回数のしばりなし</span>
               </li>
             </ul>
+            <div class="why__skip-actions">
+              <a class="btn btn--primary" href="#plan">初回 ¥980 で試してみる</a>
+              <a class="btn btn--ghost" href="#top">お問い合わせ</a>
+            </div>
           </div>
         </article>
       </div>
@@ -413,7 +417,7 @@ const faqs = [
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--yoai); color: var(--kinari); font-family: var(--sans); font-size: 15px; line-height: 1.9; letter-spacing: .04em; -webkit-font-smoothing: antialiased; }
+  body { overflow-x: clip; margin: 0; background: var(--yoai); color: var(--kinari); font-family: var(--sans); font-size: 15px; line-height: 1.9; letter-spacing: .04em; -webkit-font-smoothing: antialiased; }
   img { display: block; max-width: 100%; height: auto; }
   a { color: inherit; }
   :focus-visible { outline: 2px solid var(--akari); outline-offset: 3px; }
@@ -516,7 +520,7 @@ const faqs = [
   @keyframes origins { to { transform: translateX(-50%); } }
 
   /* ===== 5つの理由 ===== */
-  .why { padding: clamp(96px, 11vw, 160px) 0; }
+  .why { padding: clamp(96px, 11vw, 160px) 0; overflow-x: clip; }
   .why figure { margin: 0; overflow: hidden; }
   .why img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
   .why figure:hover img { transform: scale(1.04); }
@@ -543,12 +547,15 @@ const faqs = [
     .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--d, 0) * 160ms); }
     .reveal.is-shown { opacity: 1; transform: none; }
   }
-  .why__skip { position: relative; isolation: isolate; overflow: hidden; margin-top: clamp(72px, 9vw, 120px); min-height: 440px; display: flex; align-items: center; background: var(--baisen); }
-  .why .why__skip-photo { position: absolute; inset: 0 0 0 38%; z-index: -2; }
+  .why__skip { position: relative; isolation: isolate; overflow: hidden; margin: clamp(72px, 9vw, 120px) calc(50% - 50vw) 0; min-height: 520px; display: flex; align-items: center; background: var(--baisen); }
+  .why .why__skip-photo { position: absolute; inset: 0 0 0 42%; z-index: -2; }
   .why .why__skip-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% center; filter: brightness(.8) saturate(.85) sepia(.15); }
   /* 焙煎色から写真へ、なめらかにつなぐ */
-  .why__skip::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--baisen) 0%, var(--baisen) 38%, rgba(90, 62, 46, .82) 52%, rgba(90, 62, 46, .15) 78%, rgba(90, 62, 46, 0) 100%); }
-  .why__skip-text { padding: clamp(40px, 5vw, 72px); max-width: 640px; }
+  .why__skip::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--baisen) 0%, var(--baisen) 44%, rgba(90, 62, 46, .85) 56%, rgba(90, 62, 46, .2) 80%, rgba(90, 62, 46, 0) 100%); }
+  /* 背景は画面いっぱい、文章は他のセクションと同じ左端にそろえる */
+  .why__skip-text { box-sizing: content-box; max-width: 620px; padding: clamp(64px, 7vw, 96px) clamp(20px, 4vw, 56px); padding-left: max(clamp(20px, 4vw, 56px), calc((100vw - 1240px) / 2 + clamp(20px, 4vw, 56px))); }
+  .why__skip-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .why__skip-actions .btn--ghost { background: rgba(18, 22, 40, .25); }
   .why__skip-title { margin: 0 0 18px; font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.55; letter-spacing: .08em; }
   .why__skip p { color: var(--kinari); }
   .why__skip-list { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -694,7 +701,7 @@ const faqs = [
     .how__grid { grid-template-columns: 1fr; }
     .voices__body { width: min(460px, 100%); }
     .why__skip::after { background: linear-gradient(90deg, var(--baisen) 0%, var(--baisen) 50%, rgba(90, 62, 46, .85) 64%, rgba(90, 62, 46, .25) 100%); }
-    .why__skip-text { max-width: 70%; }
+    .why__skip-text { max-width: 62%; }
     .voices::after { background: linear-gradient(90deg, rgba(28, 34, 54, .45) 0%, rgba(28, 34, 54, .92) 40%, var(--yoai) 100%), linear-gradient(180deg, var(--yoai) 0%, rgba(28, 34, 54, 0) 16%, rgba(28, 34, 54, 0) 84%, var(--yoai) 100%); }
     .bean__arch { padding: 36px 14px 32px; }
     .how__photo { min-height: 380px; }
@@ -721,7 +728,9 @@ const faqs = [
     .why__skip-text { max-width: none; }
     .why .why__skip-photo { position: relative; inset: auto; height: 220px; }
     .why__skip::after { background: linear-gradient(180deg, rgba(90, 62, 46, 0) 0%, rgba(90, 62, 46, 0) 140px, var(--baisen) 220px); }
-    .why__skip-text { padding: 8px 22px 32px; margin-top: -28px; }
+    .why__skip-text { padding: 8px 20px 48px; margin-top: -28px; }
+    .why__skip-actions { flex-direction: column; }
+    .why__skip-actions .btn { width: 100%; }
     .why__skip-title { font-size: 22px; letter-spacing: .06em; }
     .why__skip-list { grid-template-columns: 1fr; }
     .why__skip-list li { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 12px; padding: 14px 16px; }
