@@ -272,25 +272,6 @@ const faqs = [
       </div>
     </section>
 
-    <!-- お客様の声 -->
-    <section class="voices" aria-labelledby="voices-title">
-      <img class="voices__bg" src="/images/reading.webp" alt="" aria-hidden="true" width="1100" height="733" loading="lazy" decoding="async">
-      <div class="container">
-        <div class="voices__body">
-          <span class="voices__mark" aria-hidden="true">「</span>
-          <h2 id="voices-title" class="h2">夜の一杯が、たのしみに。</h2>
-          <figure class="quote reveal" style="--d: 0">
-            <blockquote>夜にコーヒーを我慢していたけど、デカフェとは思えない香り。仕事終わりの一杯が楽しみになりました。</blockquote>
-            <figcaption>30代・エンジニア（デモ用サンプル）</figcaption>
-          </figure>
-          <figure class="quote reveal" style="--d: 1">
-            <blockquote>毎月ちがう産地が届くので、自分の好みが分かってきた。焙煎メモを読むのも楽しい。</blockquote>
-            <figcaption>40代・編集者（デモ用サンプル）</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
     <!-- プラン -->
     <section id="plan" class="plan" aria-labelledby="plan-title">
       <img class="plan__deco plan__deco--a" src="/images/roast-dark.webp" alt="" aria-hidden="true" width="800" height="516" loading="lazy" decoding="async">
@@ -321,6 +302,25 @@ const faqs = [
           <li>豆・中挽き・細挽きから選べる</li>
           <li>スキップ・休止・解約いつでもOK</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- お客様の声 -->
+    <section class="voices" aria-labelledby="voices-title">
+      <img class="voices__bg" src="/images/reading.webp" alt="" aria-hidden="true" width="1100" height="733" loading="lazy" decoding="async">
+      <div class="container">
+        <div class="voices__body">
+          <span class="voices__mark" aria-hidden="true">「</span>
+          <h2 id="voices-title" class="h2">夜の一杯が、たのしみに。</h2>
+          <figure class="quote reveal" style="--d: 0">
+            <blockquote>夜にコーヒーを我慢していたけど、デカフェとは思えない香り。仕事終わりの一杯が楽しみになりました。</blockquote>
+            <figcaption>30代・エンジニア（デモ用サンプル）</figcaption>
+          </figure>
+          <figure class="quote reveal" style="--d: 1">
+            <blockquote>毎月ちがう産地が届くので、自分の好みが分かってきた。焙煎メモを読むのも楽しい。</blockquote>
+            <figcaption>40代・編集者（デモ用サンプル）</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -504,7 +504,8 @@ const faqs = [
 
   /* ===== 商品紹介 ===== */
   .product { background: var(--sumikon); padding: clamp(80px, 10vw, 140px) 0; overflow: hidden; }
-  .product__inner { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .product__inner { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .product__text .h2 { white-space: nowrap; font-size: clamp(24px, 2.8vw, 40px); }
   .product__shelf { position: relative; display: flex; justify-content: center; padding-bottom: 28px; border-bottom: 1px solid rgba(233, 226, 212, .16); }
   .product__beans { position: absolute; left: 50%; bottom: -36px; width: min(620px, 110%); transform: translateX(-50%); opacity: .55; pointer-events: none; }
   .product__bags { position: relative; display: flex; align-items: flex-end; gap: clamp(10px, 2vw, 22px); --notch: var(--sumikon); }
@@ -645,7 +646,7 @@ const faqs = [
   /* ===== お客様の声 ===== */
   .voices { position: relative; isolation: isolate; overflow: hidden; padding: clamp(120px, 13vw, 200px) 0; }
   .voices__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 20% center; z-index: -2; }
-  .voices::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(28, 34, 54, .25) 0%, rgba(28, 34, 54, .6) 30%, rgba(28, 34, 54, .95) 50%, var(--yoai) 100%), linear-gradient(180deg, var(--yoai) 0%, rgba(28, 34, 54, 0) 16%, rgba(28, 34, 54, 0) 84%, var(--yoai) 100%); }
+  .voices::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(28, 34, 54, .25) 0%, rgba(28, 34, 54, .6) 30%, rgba(28, 34, 54, .95) 50%, var(--yoai) 100%), linear-gradient(180deg, var(--sumikon) 0%, rgba(28, 34, 54, 0) 16%, rgba(28, 34, 54, 0) 84%, var(--yoai) 100%); }
   .voices__body { position: relative; margin-left: auto; width: min(560px, 100%); }
   .voices__mark { position: absolute; top: -.62em; left: -.42em; font-family: var(--serif); font-size: 240px; line-height: 1; color: rgba(217, 163, 91, .16); pointer-events: none; }
   .quote { margin: 44px 0 0; padding-left: 28px; border-left: 1px solid var(--akari); }
@@ -732,17 +733,13 @@ const faqs = [
   .ritual::after { background: linear-gradient(90deg, rgba(28, 34, 54, .45) 0%, rgba(28, 34, 54, .6) 50%, rgba(28, 34, 54, .92) 100%), linear-gradient(180deg, var(--yoai) 0%, rgba(28, 34, 54, 0) 8%, rgba(28, 34, 54, 0) 92%, var(--yoai) 100%); }
   .ritual__inner { padding: 80px clamp(20px, 4vw, 56px); }
   /* お届けまで：ドリップの写真を背景いっぱいに敷き、3つの手順を横一列に */
-  .how { position: relative; isolation: isolate; padding: 120px 0 110px; }
+  .how { padding: 104px 0; }
   .how .container { max-width: 1320px; }
-  .how__grid { display: block; }
-  .how__photo { position: absolute; inset: 0; min-height: 0; z-index: -2; }
-  .how__photo figcaption { display: none; }
-  .how::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--yoai) 0%, rgba(28, 34, 54, .82) 20%, rgba(28, 34, 54, .86) 80%, var(--yoai) 100%); }
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 48px; }
-  .steps li { grid-template-columns: 1fr; align-content: start; gap: 18px; padding: 28px 0 0; border-top: 1px solid rgba(217, 163, 91, .5); }
-  .steps li:not(:last-child)::before { display: none; }
+  .how__grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .how__photo { min-height: 520px; }
+  .steps { margin-top: 32px; }
   .steps h3 { font-size: 22px; }
-  .steps p { font-size: 15px; color: var(--kinari); }
+  .steps p { font-size: 15px; }
 
   /* ===== タブレット ===== */
   @media (max-width: 960px) {
@@ -753,10 +750,11 @@ const faqs = [
     .why__main-body { width: 56%; padding: 44px 32px 44px 0; }
     .why__main-lead br { display: none; }
     .how__grid { grid-template-columns: 1fr; }
+    .how__photo { min-height: 380px; }
     .voices__body { width: min(460px, 100%); }
     .why__skip::after { background: linear-gradient(90deg, var(--baisen) 0%, var(--baisen) 50%, rgba(90, 62, 46, .85) 64%, rgba(90, 62, 46, .25) 100%); }
     .why__skip-text { max-width: 62%; }
-    .voices::after { background: linear-gradient(90deg, rgba(28, 34, 54, .45) 0%, rgba(28, 34, 54, .92) 40%, var(--yoai) 100%), linear-gradient(180deg, var(--yoai) 0%, rgba(28, 34, 54, 0) 16%, rgba(28, 34, 54, 0) 84%, var(--yoai) 100%); }
+    .voices::after { background: linear-gradient(90deg, rgba(28, 34, 54, .45) 0%, rgba(28, 34, 54, .92) 40%, var(--yoai) 100%), linear-gradient(180deg, var(--sumikon) 0%, rgba(28, 34, 54, 0) 16%, rgba(28, 34, 54, 0) 84%, var(--yoai) 100%); }
     .bean__arch { padding: 36px 14px 32px; }
     .beans__list { grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .bean__name { font-size: 32px; }
@@ -793,16 +791,13 @@ const faqs = [
     .why__skip-icon { width: 44px; height: 44px; flex-shrink: 0; }
     .why__skip-icon svg { width: 20px; height: 20px; }
     .ritual { min-height: 520px; }
-    .how { padding: 88px 0 80px; }
-    .steps { grid-template-columns: 1fr; gap: 28px; margin-top: 36px; }
-    .steps li { grid-template-columns: 44px 1fr; gap: 16px; padding-top: 22px; }
     .ritual__inner { padding: 96px 20px; justify-content: flex-start; }
     .ritual__text { max-height: 18em; }
     .beans__list { grid-template-columns: 1fr; gap: 56px; }
     .bean__arch { padding: 40px 24px 36px; }
     .voices { padding: 0 0 88px; }
     .voices__bg { position: relative; height: 300px; }
-    .voices::after { background: linear-gradient(180deg, var(--yoai) 0%, rgba(28, 34, 54, 0) 14%, rgba(28, 34, 54, 0) 220px, var(--yoai) 300px); }
+    .voices::after { background: linear-gradient(180deg, var(--sumikon) 0%, rgba(28, 34, 54, 0) 14%, rgba(28, 34, 54, 0) 220px, var(--yoai) 300px); }
     .voices .container { position: relative; margin-top: -24px; }
     .voices__mark { font-size: 160px; }
     .plan__deco--a { width: 180px; right: -70px; top: 30px; }
