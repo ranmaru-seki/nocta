@@ -61,7 +61,7 @@ const faqs = [
     <a class="site-header__logo" href="#top" aria-label="NOCTA トップへ"><Logo id="header" /></a>
     <nav class="site-header__nav" aria-label="メイン">
       <a href="#why">特長</a>
-      <a href="#how">はじめ方</a>
+      <a href="#how">ご利用の流れ</a>
       <a href="#beans">今月の豆</a>
       <a href="#plan">プラン</a>
       <a href="#faq">よくある質問</a>
@@ -220,7 +220,7 @@ const faqs = [
       </div>
     </section>
 
-    <!-- はじめ方 -->
+    <!-- ご利用の流れ -->
     <section id="how" class="how" aria-labelledby="how-title">
       <div class="container how__grid">
         <figure class="how__photo">
@@ -228,7 +228,7 @@ const faqs = [
           <figcaption>淹れ方カードつき</figcaption>
         </figure>
         <div class="how__body">
-          <h2 id="how-title" class="h2">はじめ方は、3ステップ。</h2>
+          <h2 id="how-title" class="h2">お届けまで、3ステップ。</h2>
           <ol class="steps">
             <li class="reveal" style="--d: 0"><span class="steps__num">1</span><div><h3 class="h3">好みを3問で診断</h3><p>酸味・苦味・飲む時間帯から、あなたに合う豆を選びます。</p></div></li>
             <li class="reveal" style="--d: 1"><span class="steps__num">2</span><div><h3 class="h3">プランと周期を選ぶ</h3><p>量とお届け間隔は、あとからいつでも変えられます。</p></div></li>
@@ -719,6 +719,31 @@ const faqs = [
   .site-footer nav a { color: var(--kinari); opacity: .8; }
   .site-footer nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
 
+  /* ===== 余白の調整（夜に、ちょうどいい。〜お届けまで） ===== */
+  /* 5つの理由：余白を詰め、中身の横幅を広げる */
+  .why { padding: clamp(80px, 8vw, 104px) 0 0; }
+  .why .section-head { margin-bottom: 40px; }
+  .why .container { max-width: 1320px; }
+  .why__main { min-height: 500px; }
+  .why__trio { margin-top: 56px; gap: 28px; }
+  .why__skip { margin-top: 72px; }
+  /* キャンドルの帯：上下の暗い部分を薄く */
+  .ritual { min-height: 480px; }
+  .ritual::after { background: linear-gradient(90deg, rgba(28, 34, 54, .45) 0%, rgba(28, 34, 54, .6) 50%, rgba(28, 34, 54, .92) 100%), linear-gradient(180deg, var(--yoai) 0%, rgba(28, 34, 54, 0) 8%, rgba(28, 34, 54, 0) 92%, var(--yoai) 100%); }
+  .ritual__inner { padding: 80px clamp(20px, 4vw, 56px); }
+  /* お届けまで：ドリップの写真を背景いっぱいに敷き、3つの手順を横一列に */
+  .how { position: relative; isolation: isolate; padding: 120px 0 110px; }
+  .how .container { max-width: 1320px; }
+  .how__grid { display: block; }
+  .how__photo { position: absolute; inset: 0; min-height: 0; z-index: -2; }
+  .how__photo figcaption { display: none; }
+  .how::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--yoai) 0%, rgba(28, 34, 54, .82) 20%, rgba(28, 34, 54, .86) 80%, var(--yoai) 100%); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 48px; }
+  .steps li { grid-template-columns: 1fr; align-content: start; gap: 18px; padding: 28px 0 0; border-top: 1px solid rgba(217, 163, 91, .5); }
+  .steps li:not(:last-child)::before { display: none; }
+  .steps h3 { font-size: 22px; }
+  .steps p { font-size: 15px; color: var(--kinari); }
+
   /* ===== タブレット ===== */
   @media (max-width: 960px) {
     .product__inner { grid-template-columns: minmax(0, 1fr); }
@@ -733,7 +758,6 @@ const faqs = [
     .why__skip-text { max-width: 62%; }
     .voices::after { background: linear-gradient(90deg, rgba(28, 34, 54, .45) 0%, rgba(28, 34, 54, .92) 40%, var(--yoai) 100%), linear-gradient(180deg, var(--yoai) 0%, rgba(28, 34, 54, 0) 16%, rgba(28, 34, 54, 0) 84%, var(--yoai) 100%); }
     .bean__arch { padding: 36px 14px 32px; }
-    .how__photo { min-height: 380px; }
     .beans__list { grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .bean__name { font-size: 32px; }
     .plans { grid-template-columns: 1fr; }
@@ -769,6 +793,9 @@ const faqs = [
     .why__skip-icon { width: 44px; height: 44px; flex-shrink: 0; }
     .why__skip-icon svg { width: 20px; height: 20px; }
     .ritual { min-height: 520px; }
+    .how { padding: 88px 0 80px; }
+    .steps { grid-template-columns: 1fr; gap: 28px; margin-top: 36px; }
+    .steps li { grid-template-columns: 44px 1fr; gap: 16px; padding-top: 22px; }
     .ritual__inner { padding: 96px 20px; justify-content: flex-start; }
     .ritual__text { max-height: 18em; }
     .beans__list { grid-template-columns: 1fr; gap: 56px; }
