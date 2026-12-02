@@ -143,16 +143,27 @@ const faqs = [
         </header>
 
         <article class="why__main">
-          <figure class="why__main-photo reveal"><img src="/images/table-night.webp" alt="夜のテーブルに置かれたコーヒーカップと本" width="1100" height="733" loading="lazy" decoding="async"></figure>
-          <div class="why__main-panel reveal" style="--d: 2">
-            <img class="why__main-beans" src="/images/beans-ground.webp" alt="" aria-hidden="true" width="800" height="543" loading="lazy" decoding="async">
-            <h3 class="why__main-title">選べるデカフェ</h3>
-            <p>カフェインを抜いても、香りとコクはそのまま。寝る前の一杯も、気兼ねなく楽しめます。</p>
-            <dl class="why__main-data">
-              <dt>カフェイン除去率</dt>
-              <dd aria-label="97%以上"><span class="num why__main-count" data-count="97" aria-hidden="true">97</span><span aria-hidden="true">%以上</span></dd>
-            </dl>
-            <p class="why__main-note">デカフェだけのプランや、通常の豆との組み合わせも選べます。</p>
+          <figure class="why__main-photo reveal">
+            <img src="/images/table-night.webp" alt="夜のテーブルに置かれたコーヒーカップと本" width="1100" height="733" loading="lazy" decoding="async">
+          </figure>
+          <div class="why__main-body">
+            <div class="why__main-head reveal" style="--d: 1">
+              <h3 class="why__main-title">選べるデカフェ</h3>
+              <p class="why__main-lead">カフェインを抜いても、香りとコクはそのまま。寝る前の一杯も、気兼ねなく楽しめます。</p>
+            </div>
+            <div class="why__main-gauge reveal" style="--d: 2">
+              <div class="gauge" aria-label="カフェイン除去率 97%以上" role="img">
+                <svg class="gauge__ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="gauge__track" cx="60" cy="60" r="56" pathLength="100"></circle>
+                  <circle class="gauge__bar" cx="60" cy="60" r="56" pathLength="100"></circle>
+                </svg>
+                <p class="gauge__value" aria-hidden="true"><span class="num why__main-count" data-count="97">97</span><span class="gauge__unit">%以上</span></p>
+              </div>
+              <div class="why__main-gauge-text">
+                <p class="why__main-gauge-label">カフェイン除去率</p>
+                <p class="why__main-note">デカフェだけのプランや、通常の豆との組み合わせも選べます。</p>
+              </div>
+            </div>
           </div>
         </article>
 
@@ -379,7 +390,10 @@ const faqs = [
     if (counter && 'IntersectionObserver' in window && !reduce) {
       const target = Number(counter.dataset.count);
       counter.textContent = '0';
+      const gauge = counter.closest('.gauge');
+      gauge?.classList.add('is-ready');
       const run = () => {
+        gauge?.classList.add('is-counting'); // 円のゲージも数字と一緒に伸ばす
         const duration = 1800;
         const start = performance.now();
         const tick = (now) => {
@@ -524,19 +538,29 @@ const faqs = [
   .why figure { margin: 0; overflow: hidden; }
   .why img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
   .why figure:hover img { transform: scale(1.04); }
-  .why__main { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
-  .why__main-photo { grid-column: 1 / 9; grid-row: 1; aspect-ratio: 16 / 11; }
-  .why__main-panel { position: relative; grid-column: 8 / 13; grid-row: 1; margin-bottom: -64px; padding: clamp(36px, 4vw, 56px); background: var(--sumikon); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .6); }
-  .why__main-panel::before { content: ""; position: absolute; left: 0; top: 0; width: 56px; height: 2px; background: var(--akari); }
-  .why .why__main-beans { position: absolute; height: auto; object-fit: contain; right: -36px; top: -88px; width: 200px; pointer-events: none; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .55)); }
-  .why__main-title { margin: 0 0 18px; font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.5; letter-spacing: .08em; }
-  .why__main-panel > p { color: var(--kinari); }
-  .why__main-data { margin: 28px 0 0; padding: 22px 0; border-top: 1px solid rgba(233, 226, 212, .14); border-bottom: 1px solid rgba(233, 226, 212, .14); display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-  .why__main-data dt { font-size: 13px; color: var(--usuzumi); }
-  .why__main-data dd { margin: 0; font-size: 15px; color: var(--akari); white-space: nowrap; }
-  .why__main-data .num { font-size: 52px; line-height: 1; margin-right: 4px; }
-  .why__main-count { display: inline-block; min-width: 1.1em; text-align: right; font-variant-numeric: tabular-nums; }
-  .why__main-note { margin-top: 18px; font-size: 13px; color: var(--usuzumi); }
+  .why__main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 48px); align-items: stretch; }
+  /* 写真の高さは右側の文章に合わせる */
+  .why__main-photo { grid-column: 1 / 7; min-height: 520px; }
+  .why .why__main-photo img { object-position: 62% center; }
+  .why__main-body { grid-column: 7 / 13; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: 8px 0; }
+  /* 見出しはヒーローと同じ縦書き。横書きの本文と組み合わせて雑誌のような誌面に */
+  .why__main-head { display: flex; flex-direction: row-reverse; align-items: flex-start; justify-content: flex-start; gap: clamp(28px, 3.4vw, 52px); }
+  .why__main-title { margin: 0; writing-mode: vertical-rl; font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3vw, 42px); line-height: 1.4; letter-spacing: .22em; padding-left: clamp(20px, 2.4vw, 32px); border-left: 1px solid rgba(217, 163, 91, .55); }
+  .why__main-lead { margin: 0; flex: 1; max-width: 20em; padding-top: .4em; font-family: var(--serif); font-size: clamp(15px, 1.4vw, 18px); line-height: 2.2; letter-spacing: .06em; color: var(--kinari); }
+  .why__main-gauge { display: flex; align-items: center; gap: clamp(24px, 3vw, 40px); padding-top: 36px; border-top: 1px solid rgba(233, 226, 212, .14); }
+  .gauge { position: relative; flex-shrink: 0; width: clamp(150px, 14vw, 190px); aspect-ratio: 1; display: grid; place-items: center; }
+  .gauge__ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .gauge__ring circle { fill: none; stroke-width: 1.5; }
+  .gauge__track { stroke: rgba(233, 226, 212, .14); }
+  .gauge__bar { stroke: var(--akari); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 3; }
+  .gauge.is-ready .gauge__bar { stroke-dashoffset: 100; }
+  .gauge.is-ready.is-counting .gauge__bar { stroke-dashoffset: 3; transition: stroke-dashoffset 1.8s cubic-bezier(.33, 1, .68, 1); }
+  .gauge__value { margin: 0; display: flex; align-items: baseline; color: var(--kinari); }
+  .gauge__value .num { font-size: clamp(52px, 5vw, 68px); line-height: 1; }
+  .gauge__unit { font-size: 12px; color: var(--akari); margin-left: 2px; }
+  .why__main-count { display: inline-block; min-width: 1.05em; text-align: right; font-variant-numeric: tabular-nums; }
+  .why__main-gauge-label { font-family: var(--serif); font-size: 17px; letter-spacing: .08em; }
+  .why__main-note { margin-top: 10px; font-size: 13px; color: var(--usuzumi); max-width: 20em; }
   .why__trio { margin-top: clamp(128px, 13vw, 184px); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(24px, 3vw, 48px); align-items: start; }
   .why__item figure { margin-bottom: 22px; }
   .why__item p, .why__skip p { color: var(--usuzumi); font-size: 14px; }
@@ -701,8 +725,10 @@ const faqs = [
   @media (max-width: 960px) {
     .product__inner { grid-template-columns: minmax(0, 1fr); }
     .product__shelf { overflow: hidden; padding-top: 40px; }
-    .why__main-photo { grid-column: 1 / 11; }
-    .why__main-panel { grid-column: 5 / 13; margin-bottom: -48px; }
+    .why__main { grid-template-columns: 1fr; row-gap: 40px; }
+    .why__main-photo, .why__main-body { grid-column: 1 / -1; }
+    .why__main-photo { min-height: 0; aspect-ratio: 16 / 10; }
+    .why__main-lead { max-width: 26em; }
     .how__grid { grid-template-columns: 1fr; }
     .voices__body { width: min(460px, 100%); }
     .why__skip::after { background: linear-gradient(90deg, var(--baisen) 0%, var(--baisen) 50%, rgba(90, 62, 46, .85) 64%, rgba(90, 62, 46, .25) 100%); }
@@ -725,10 +751,12 @@ const faqs = [
     .facts .num { font-size: 26px; }
     .why__trio { grid-template-columns: 1fr; }
     .reveal { transition-delay: 0s !important; }
-    .why__main { display: block; }
-    .why__main-panel { margin: -56px 0 0 20px; padding: 32px 24px; }
-    .why .why__main-beans { width: 130px; right: -12px; top: -70px; }
-    .why__main-data .num { font-size: 44px; }
+    .why__main-photo { aspect-ratio: 4 / 3; }
+    .why__main-body { gap: 32px; }
+    .why__main-title { font-size: 28px; }
+    .why__main-gauge { gap: 20px; padding-top: 28px; }
+    .gauge { width: 128px; }
+    .gauge__value .num { font-size: 44px; }
     .why__skip { display: block; min-height: 0; }
     .why__skip-text { max-width: none; }
     .why .why__skip-photo { position: relative; inset: auto; height: 220px; }
