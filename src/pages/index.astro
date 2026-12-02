@@ -836,6 +836,21 @@ const faqs = [
     .hero__actions { margin-top: 24px; flex-direction: column; }
     .hero__actions .btn { width: 100%; }
   }
+  /* SPの中央寄せ */
+  @media (max-width: 760px) {
+    .hero__copy { justify-self: center; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr 1.6fr; }
+    .facts dd { white-space: nowrap; }
+    .facts > div, .facts > div:first-child { padding: 0 6px; text-align: center; }
+    .facts > div:first-child { border-left: 0; }
+    .ritual__inner { justify-content: center; }
+    .how__cta { flex-direction: column; align-items: stretch; text-align: center; }
+    .how__cta .btn { width: 100%; }
+    .plan-col { text-align: center; }
+    .plan-col__badge { left: 0; right: 0; }
+    .plan-col__price { justify-content: center; }
+    .plan-col__perks { align-self: center; text-align: left; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
