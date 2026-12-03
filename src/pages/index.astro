@@ -682,6 +682,7 @@ const faqs = [
   .how__cta { margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(233, 226, 212, .16); display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
   .how__cta strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; }
   .how__cta span { font-size: 13px; color: var(--usuzumi); }
+  .how__cta .btn { min-width: 280px; }
 
   /* ===== 今月のラインナップ ===== */
   .beans { position: relative; isolation: isolate; overflow: hidden; background: var(--sumikon); padding: clamp(96px, 11vw, 160px) 0 clamp(80px, 9vw, 128px); }
@@ -855,6 +856,8 @@ const faqs = [
     .why__item figure { aspect-ratio: 5 / 4; }
     .how__grid { grid-template-columns: 7fr 5fr; gap: 72px; }
     .how .how__photo { min-height: 640px; }
+    .how__cta { flex-direction: column; align-items: stretch; }
+    .how__cta .btn { width: 100%; min-height: 56px; }
   }
   .how__photo { min-height: 520px; }
   .steps { margin-top: 32px; }
