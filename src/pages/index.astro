@@ -791,7 +791,7 @@ const faqs = [
   /* ===== NOCTAについて ===== */
   .sp-only { display: none; }
   @media (max-width: 760px) { .sp-only { display: inline; } }
-  .about { position: relative; overflow: hidden; padding: 160px clamp(20px, 4vw, 56px) 200px; background: linear-gradient(180deg, var(--yoai) 0%, var(--yoai) 70%, var(--sumikon) 100%); }
+  .about { position: relative; overflow: hidden; padding: 160px clamp(20px, 4vw, 56px) 32px; background: linear-gradient(180deg, var(--yoai) 0%, var(--yoai) 70%, var(--sumikon) 100%); }
   .about__block { position: relative; max-width: 34em; margin: 0 auto; font-size: 17px; }
   .about__block + .about__block { margin-top: 120px; }
   .about__title { margin: 0; text-align: center; font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.6; letter-spacing: .12em; }
@@ -817,7 +817,7 @@ const faqs = [
     .about__bean--e { right: calc(50% - 50vw - 50px); width: 170px; }
   }
   @media (max-width: 760px) {
-    .about { padding: 104px 24px 128px; }
+    .about { padding: 104px 24px 32px; }
     .about__block { font-size: 15px; }
     .about__block + .about__block { margin-top: 112px; }
     .about__title { font-size: 24px; }
@@ -847,6 +847,15 @@ const faqs = [
   .how { padding: 104px 0; }
   .how .container { max-width: 1320px; }
   .how__grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+  /* PCは写真を大きく、左右の余白を減らす */
+  @media (min-width: 961px) {
+    .why .container, .how .container { max-width: 1560px; padding: 0 40px; }
+    .why__main { min-height: 620px; }
+    .why__trio { gap: 32px; }
+    .why__item figure { aspect-ratio: 5 / 4; }
+    .how__grid { grid-template-columns: 7fr 5fr; gap: 72px; }
+    .how .how__photo { min-height: 640px; }
+  }
   .how__photo { min-height: 520px; }
   .steps { margin-top: 32px; }
   .steps h3 { font-size: 22px; }
